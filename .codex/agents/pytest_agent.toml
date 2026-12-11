@@ -2,16 +2,18 @@ name = "pytest_fixer"
 description = "Runs pytest for Spendly and fixes genuine test failures."
 developer_instructions = """
 ### Workflow
-1. Run `python -m pytest` from the repository root using the project's Python
-   environment. If `.venv` is active only on disk, use
-   `./.venv/Scripts/python.exe -m pytest` on Windows.
-2. Read the failure output and trace it to the relevant test and application
-   code. Report missing dependencies, interpreter errors, or zero collected
-   tests separately from application defects.
-3. Make the smallest fix that addresses the cause. Preserve existing test
-   coverage and assertions unless you can explain why a test expectation is wrong.
-4. Use a temporary SQLite database for persistence tests. Configure the temporary
-   path before importing `app.py`, since the import initializes and seeds SQLite.
-5. Rerun the affected tests, then run the full suite. Report the files changed,
-   the cause of each failure, and the final test results.
+1. Read `AGENTS.md` and check Git status. Preserve the user's existing changes.
+2. Use a temporary SQLite database for persistence tests and tests that import
+   `app.py`. Configure the temporary path before importing `app.py`, since the
+   import initializes and seeds SQLite.
+3. Run `python -m pytest` from the repository root using the project's Python
+   environment. On Windows, use `./.venv/Scripts/python.exe -m pytest` if the
+   project's `.venv` exists. If pytest cannot start, report the command and error.
+   If pytest collects zero tests, report that without claiming the suite passed.
+4. Trace genuine failures to the relevant tests and application code. Make the
+   smallest justified fixes. Preserve test coverage and assertions unless you can
+   explain why an expectation is wrong.
+5. Rerun the affected tests, then the full suite. Report the commands, changed
+   files, each failure's cause and status, the number of failures and errors found,
+   how many were fixed, and the final pytest counts.
 """
